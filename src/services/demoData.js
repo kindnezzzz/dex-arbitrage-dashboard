@@ -188,8 +188,36 @@ const gen = {
   },
 };
 
+
+// ---- wallet / gas / audit demo handlers. Everything labelled demo:true and
+// clearly sample-shaped: empty where a real deployment would read the chain.
+const walletDemo = {
+  "/api/wallet/overview": () => ({ contract_configured: false, contracts: { base: "", arbitrum: "" },
+    realized_profit_usd: 0, withdrawn_profit_usd: 0, available_withdrawable_usd: 0, demo: true,
+    note: "DEMO: no executor contract deployed; on-chain figures activate after Phase 4 deployment." }),
+  "/api/wallet/balances": () => ({ network: "base", contract_address: null, configured: false, tokens: [], errors: [], demo: true,
+    note: "DEMO: balances read live from the chain once the executor contract is deployed." }),
+  "/api/wallet/gas": () => ({ network: "base", executor_address: null, configured: false, demo: true,
+    note: "DEMO: gas monitoring activates when the gas wallet is configured." }),
+  "/api/wallet/gas-wallets": () => ({ wallets: ["base", "arbitrum"].map((n) => ({
+    network: n, network_name: n === "base" ? "Base" : "Arbitrum One", chain_id: n === "base" ? 8453 : 42161,
+    wallet_address: null, configured: false, native_symbol: "ETH", native_balance: null, usd_estimate: null,
+    min_reserve: 0.005, warning_threshold: 0.01, low_balance_alert: false, demo: true,
+    note: "DEMO: set GAS_WALLET_BASE / GAS_WALLET_ARBITRUM in the backend environment to activate." })) }),
+  "/api/wallet/gas-deposits": () => ({ deposits: [], demo: true, note: "DEMO: no recorded deposits." }),
+  "/api/wallet/withdrawals": () => ({ withdrawals: [], demo: true, note: "DEMO: no recorded withdrawals." }),
+  "/api/wallet/settings": () => ({ withdrawals_require_confirmation: true, withdrawal_token_allowlist: ["USDC", "USDT", "WETH", "WBTC"],
+    min_gas_reserve_native: 0.005, low_gas_warning_threshold: 0.01, demo: true }),
+  "/api/wallet/reconcile": () => ({ network: "base", possible: false, demo: true,
+    note: "DEMO: reconciliation runs after Phase 4 deployment; DB-side cross-checks always run." }),
+  "/api/audit/financial": () => ({ events: [], demo: true, note: "DEMO: audit trail fills as financial actions happen." }),
+  "/api/gas/analytics": () => ({ daily: [], by_network: [], failed_transactions: [], demo: true,
+    note: "DEMO: gas analytics fill from real settled transactions." }),
+};
+
 export function demoData(path, opts = {}) {
   const base = path.split("?")[0];
+  if (walletDemo[base]) return walletDemo[base](opts);
   if (gen[base]) return gen[base](opts);
   const m = base.match(/^\/api\/opportunities\/(.+)$/);
   if (m) { const o = [...opportunities2, ...opportunities3].find((x) => x.id === m[1]); if (o) return o; }

@@ -16,6 +16,11 @@ import NetworkMonitor from "./pages/NetworkMonitor";
 import BotControls from "./pages/BotControls";
 import Logs from "./pages/Logs";
 import Settings from "./pages/Settings";
+import Wallet from "./pages/Wallet";
+import Withdrawals from "./pages/Withdrawals";
+import GasWallet from "./pages/GasWallet";
+import AuditTrail from "./pages/AuditTrail";
+import GasAnalytics from "./pages/GasAnalytics";
 
 export default function App() {
   const [collapsed, setCollapsed] = useState(false);
@@ -39,6 +44,11 @@ export default function App() {
             <Route path="/analytics" element={<Analytics />} />
             <Route path="/networks" element={<NetworkMonitor />} />
             <Route path="/controls" element={<BotControls />} />
+            <Route path="/wallet" element={<Wallet />} />
+            <Route path="/withdrawals" element={<Withdrawals />} />
+            <Route path="/gas-wallet" element={<GasWallet />} />
+            <Route path="/audit" element={<AuditTrail />} />
+            <Route path="/gas-analytics" element={<GasAnalytics />} />
             <Route path="/logs" element={<Logs />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Overview />} />

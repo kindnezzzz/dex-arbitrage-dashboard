@@ -35,3 +35,5 @@ export const downloadCsv = (name, rows) => {
   a.click();
   URL.revokeObjectURL(a.href);
 };
+export const short = shortAddr;
+export const fmtUsd = usd;

@@ -5,7 +5,9 @@ const NAV = [
   ["/", "Overview", "▦"], ["/market", "Live Market", "⟩"], ["/scanner", "Arbitrage Scanner", "⇄"],
   ["/simulation", "Simulation Lab", "⚗"], ["/routes", "Trading Routes", "⤳"], ["/assets", "Coins & Assets", "◎"],
   ["/providers", "Flash Loan Providers", "⚡"], ["/dexes", "DEX Management", "◆"], ["/transactions", "Transactions History", "⌛"],
-  ["/analytics", "Profit & Analytics", "▲"], ["/networks", "Network Monitor", "◉"], ["/controls", "Bot Controls", "⏻"],
+  ["/analytics", "Profit & Analytics", "▲"], ["/networks", "Network Monitor", "◉"], ["/wallet", "Wallet & Balances", "◈"], ["/withdrawals", "Withdrawal Management", "⇪"],
+  ["/gas-wallet", "Gas Wallet Management", "⛽"], ["/audit", "Financial Audit Trail", "✓"],
+  ["/gas-analytics", "Gas Expenditure Analytics", "∑"], ["/controls", "Bot Controls", "⏻"],
   ["/logs", "System Logs", "≡"], ["/settings", "Settings", "⚙"],
 ];
 
