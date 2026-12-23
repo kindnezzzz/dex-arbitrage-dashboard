@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import Page from "../components/Page";
+import MarketSpread from "../components/MarketSpread";
 import { DataTable, Loading, ErrorBox, StatusBadge } from "../components/ui";
 import useFetch from "../hooks/useFetch";
 import { usd, pct, ago } from "../services/formatters";
@@ -42,6 +43,7 @@ export default function LiveMarket() {
         <div className="fld-row" style={{ width: 150 }}><label className="fld">Network</label><select value={net} onChange={(e) => setNet(e.target.value)}><option value="base">Base</option><option value="arbitrum">Arbitrum</option></select></div>
         <div className="fld-row" style={{ width: 120 }}><label className="fld">Range</label><select value={range} onChange={(e) => setRange(e.target.value)}>{RANGES.map(([r]) => <option key={r}>{r}</option>)}</select></div>
       </div>
+      <div className="section-gap"><MarketSpread /></div>
       {prices.loading ? <Loading /> : prices.error ? <ErrorBox error={prices.error} retry={prices.reload} /> : (
         <>
           <div className="grid cols-4">

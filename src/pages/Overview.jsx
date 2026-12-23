@@ -1,6 +1,7 @@
 import React from "react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell, Legend } from "recharts";
 import Page from "../components/Page";
+import MarketSpread from "../components/MarketSpread";
 import { StatCard, ChartCard, DataTable, Loading, ErrorBox, StatusBadge } from "../components/ui";
 import useFetch from "../hooks/useFetch";
 import { usd, num, ago } from "../services/formatters";
@@ -26,6 +27,8 @@ export default function Overview() {
         <StatCard label="Flash-loan fees (sim)" value={usd(s.flash_fees_usd)} tag="SIM" />
         <StatCard label="Tx submitted / success / failed" value={(s.tx_submitted || 0) + " / " + (s.tx_success || 0) + " / " + (s.tx_failed || 0)} tag="LIVE" />
       </div>
+
+      <div className="section-gap"><MarketSpread height={260} /></div>
 
       <div className="grid cols-2 section-gap">
         <ChartCard title="Profit over time" sub="Simulated vs realized, kept separate"><ResponsiveContainer><AreaChart data={data.profit_over_time}><XAxis dataKey="date" tick={axis} /><YAxis tick={axis} /><Tooltip contentStyle={tip} /><Area dataKey="simulated" stroke="#38bdf8" fill="#38bdf8" fillOpacity={.12} name="Simulated (USD)" /><Area dataKey="realized" stroke="#22c55e" fill="#22c55e" fillOpacity={.12} name="Realized (USD)" connectNulls={false} /></AreaChart></ResponsiveContainer></ChartCard>
