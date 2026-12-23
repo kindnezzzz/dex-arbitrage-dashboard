@@ -22,7 +22,7 @@ export default function Topbar({ onMenu }) {
   }, []);
   return (
     <header className="topbar">
-      <button className="btn sm" style={{ display: "none" }} id="menu-btn" onClick={onMenu}>☰</button>
+      <button className="btn sm menu-btn" id="menu-btn" aria-label="Open menu" onClick={onMenu}>☰</button>
       <span className="title">{TITLES[loc.pathname] || "Overview"}</span>
       <div className="search" ref={boxRef}>
         <span className="s-ico">⌕</span>

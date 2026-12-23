@@ -28,6 +28,7 @@ export default function App() {
   return (
     <div className="app">
       <Sidebar collapsed={collapsed} open={open} onClose={() => setOpen(false)} />
+      {open && <div className="backdrop" onClick={() => setOpen(false)} />}
       <div className={"main" + (collapsed ? " collapsed" : "")}>
         <Topbar onMenu={() => setOpen(!open)} />
         <main className="content">
