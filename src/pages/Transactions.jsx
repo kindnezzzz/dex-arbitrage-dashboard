@@ -4,7 +4,7 @@ import { DataTable, Loading, ErrorBox, StatusBadge, Modal } from "../components/
 import useFetch from "../hooks/useFetch";
 import { usd, ago, when } from "../services/formatters";
 
-const TABS = [["all", "All"], ["simulation", "Simulations"], ["submitted", "Submitted"], ["confirmed", "Confirmed"], ["failed", "Failed"], ["reverted", "Reverted"]];
+const TABS = [["all", "All"], ["paper", "Paper trades"], ["simulation", "Simulations"], ["submitted", "Submitted"], ["confirmed", "Confirmed"], ["failed", "Failed"], ["reverted", "Reverted"]];
 
 export default function Transactions() {
   const { data, error, loading, reload } = useFetch("/api/transactions");
@@ -42,7 +42,7 @@ export default function Transactions() {
             <div><span className="muted">Gas used / cost</span><div>{sel.gas_used ?? "—"} / {usd(sel.gas_cost_usd)}</div></div>
             <div><span className="muted">Net profit</span><div>{sel.net_profit_usd == null ? "—" : usd(sel.net_profit_usd)}</div></div>
           </div>
-          {sel.status === "simulation" && <div className="banner" style={{ marginTop: 12 }}>This is a simulated record. Simulated runs never create hashes or on-chain activity.</div>}
+          {(sel.status === "simulation" || sel.status === "paper") && <div className="banner" style={{ marginTop: 12 }}>{sel.status === "paper" ? "PAPER TRADE: a record of what the bot would have executed with live prices. No transaction was sent on-chain." : "This is a simulated record. Simulated runs never create hashes or on-chain activity."}</div>}
         </Modal>
       )}
     </Page>
